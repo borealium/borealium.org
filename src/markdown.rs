@@ -3,6 +3,7 @@ use std::path::Path;
 
 use frosh::{MarkdownOptions, ParsedMarkdown, TocEntry, parse_markdown, render_markdown_html};
 use serde::Deserialize;
+use unicode_normalization::UnicodeNormalization;
 
 use crate::i18n::project_root;
 use crate::types::SimplePost;
@@ -143,13 +144,15 @@ pub fn load_post(slug: &str) -> Option<ParsedPost> {
         }
         let dir_name = entry.file_name().to_string_lossy().into_owned();
         let (_, dir_slug) = parse_post_dir_name(&dir_name);
-        if dir_slug == clean {
+        let dir_slug_nfc: String = dir_slug.nfc().collect();
+        let clean_nfc: String = clean.nfc().collect();
+        if dir_slug_nfc == clean_nfc {
             let raw = fs::read_to_string(path.join("index.mdx")).ok()?;
             let preprocessed = preprocess_mdx_embeds(&raw);
             let parsed: ParsedMarkdown<PostFrontmatter> =
                 parse_markdown(&preprocessed, &doc_markdown_options()).ok()?;
             return Some(ParsedPost {
-                slug: clean.to_owned(),
+                slug: clean_nfc,
                 frontmatter: parsed.frontmatter,
                 content: parsed.body,
                 html: parsed.html,
