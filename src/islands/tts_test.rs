@@ -2,25 +2,42 @@ use frosh::prelude::*;
 
 use crate::types::TtsVoice;
 
+fn escape_textarea_rcdata(input: &str) -> String {
+    let mut out = String::with_capacity(input.len());
+    for ch in input.chars() {
+        match ch {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
 #[island]
 pub fn TtsTest(voices: Vec<TtsVoice>) -> Element {
+    let initial_text = voices
+        .first()
+        .map(|v| v.sample_text.clone())
+        .unwrap_or_default();
+    let initial_textarea_html = escape_textarea_rcdata(&initial_text);
+
     let mut selected_idx = use_signal(|| 0usize);
-    let mut text = use_signal(|| {
-        voices
-            .first()
-            .map(|v| v.sample_text.clone())
-            .unwrap_or_default()
-    });
+    let mut text = use_signal(|| initial_text.clone());
     let mut is_loading = use_signal(|| false);
     let mut error = use_signal(|| Option::<String>::None);
-    #[allow(unused_mut)]
-    let mut audio_src = use_signal(|| Option::<String>::None);
+    #[cfg(target_arch = "wasm32")]
+    let mut last_blob_url = use_signal(|| Option::<String>::None);
 
     let voices_for_select = voices.clone();
     let voices_for_speak = voices.clone();
     let current_text = text();
+    let selected_name = voices
+        .get(selected_idx())
+        .map(|v| v.name.as_str())
+        .unwrap_or("");
     let can_speak = !is_loading() && !current_text.trim().is_empty();
-    let audio_id = "frosh-tts-audio";
 
     rsx! {
         div { class: "tts-test",
@@ -28,7 +45,7 @@ pub fn TtsTest(voices: Vec<TtsVoice>) -> Element {
                 label { class: "tts-voice-select",
                     span { "Voice:" }
                     select {
-                        value: "{voices.get(selected_idx()).map(|v| v.name.as_str()).unwrap_or(\"\")}",
+                        value: "{selected_name}",
                         onchange: move |evt| {
                             let chosen = evt.value();
                             if let Some((idx, voice)) = voices_for_select
@@ -40,8 +57,13 @@ pub fn TtsTest(voices: Vec<TtsVoice>) -> Element {
                                 text.set(voice.sample_text.clone());
                             }
                         },
-                        for v in &voices {
-                            option { key: "{v.name}", value: "{v.name}", "{v.name}" }
+                        for (idx, v) in voices.iter().enumerate() {
+                            option {
+                                key: "{v.name}",
+                                value: "{v.name}",
+                                selected: idx == selected_idx(),
+                                "{v.name}"
+                            }
                         }
                     }
                 }
@@ -49,6 +71,7 @@ pub fn TtsTest(voices: Vec<TtsVoice>) -> Element {
             textarea {
                 class: "tts-textarea",
                 value: "{current_text}",
+                dangerous_inner_html: "{initial_textarea_html}",
                 oninput: move |evt| text.set(evt.value()),
             }
             button {
@@ -70,16 +93,23 @@ pub fn TtsTest(voices: Vec<TtsVoice>) -> Element {
                     wasm_bindgen_futures::spawn_local(async move {
                         match synthesize_speech(&_voice.api_url, &input_text).await {
                             Ok(url) => {
-                                audio_src.set(Some(url.clone()));
+                                if let Some(prev) = last_blob_url.replace(Some(url.clone())) {
+                                    let _ = web_sys::Url::revoke_object_url(&prev);
+                                }
                                 if let Some(el) = web_sys::window()
                                     .and_then(|w| w.document())
-                                    .and_then(|d| d.get_element_by_id(audio_id))
+                                    .and_then(|d| d.query_selector(".tts-test .tts-audio").ok().flatten())
                                     && let Ok(audio) =
                                         wasm_bindgen::JsCast::dyn_into::<web_sys::HtmlAudioElement>(el)
                                 {
                                     audio.set_src(&url);
                                     audio.load();
-                                    let _ = audio.play();
+                                    if let Ok(play_promise) = audio.play() {
+                                        wasm_bindgen_futures::spawn_local(async move {
+                                            let _ = wasm_bindgen_futures::JsFuture::from(play_promise)
+                                                .await;
+                                        });
+                                    }
                                 }
                             }
                             Err(_) => {
@@ -97,9 +127,8 @@ pub fn TtsTest(voices: Vec<TtsVoice>) -> Element {
                 div { class: "tts-error", "{err_msg}" }
             }
             audio {
-                id: "{audio_id}",
                 controls: true,
-                src: "{audio_src().unwrap_or_default()}",
+                autoplay: true,
                 class: "tts-audio",
             }
         }
