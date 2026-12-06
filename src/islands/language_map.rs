@@ -8,16 +8,16 @@ const MAP_WIDTH: f64 = 760.0;
 const MAP_HEIGHT: f64 = 460.0;
 
 fn project_nordic(lon: f64, lat: f64) -> (f64, f64) {
-    let lon_min = -10.0;
+    let lon_min = -26.0;
     let lon_max = 42.0;
     let lat_min_rad = 54.0_f64.to_radians();
-    let lat_max_rad = 73.0_f64.to_radians();
+    let lat_max_rad = 72.5_f64.to_radians();
     let merc = |phi: f64| ((std::f64::consts::FRAC_PI_4) + phi / 2.0).tan().ln();
     let y_min = merc(lat_min_rad);
     let y_max = merc(lat_max_rad);
 
     let x = ((lon - lon_min) / (lon_max - lon_min)) * MAP_WIDTH;
-    let clamped_lat = lat.clamp(54.0, 73.0).to_radians();
+    let clamped_lat = lat.clamp(-85.0, 85.0).to_radians();
     let y = (1.0 - (merc(clamped_lat) - y_min) / (y_max - y_min)) * MAP_HEIGHT;
     (x, y)
 }
@@ -196,14 +196,25 @@ pub fn LanguageMap(base_nodes: Vec<LanguageNode>, lang: String) -> Element {
                                     };
                                     let code_enter = node.code.clone();
                                     let href = format!("/{lang}/language/{}/", node.code);
+                                    let href_click = href.clone();
                                     let radius = if is_hovered { "7" } else { "5" };
                                     let fill = if is_hovered { "#ffffff" } else { "#01fdc1" };
                                     rsx! {
-                                        a {
+                                        g {
                                             key: "{node.code}",
-                                            href: "{href}",
+                                            class: "language-pin",
+                                            "data-href": "{href}",
+                                            style: "cursor: pointer;",
                                             onmouseenter: move |_| hovered_code.set(Some(code_enter.clone())),
                                             onmouseleave: move |_| hovered_code.set(None),
+                                            onclick: move |_| {
+                                                #[cfg(target_arch = "wasm32")]
+                                                if let Some(win) = web_sys::window() {
+                                                    let _ = win.location().set_href(&href_click);
+                                                }
+                                                #[cfg(not(target_arch = "wasm32"))]
+                                                let _ = &href_click;
+                                            },
                                             circle {
                                                 cx: "{x:.1}",
                                                 cy: "{y:.1}",
@@ -217,9 +228,9 @@ pub fn LanguageMap(base_nodes: Vec<LanguageNode>, lang: String) -> Element {
                                                 y: "{y + dy:.1}",
                                                 text_anchor: "{anchor}",
                                                 fill: "#ffffff",
-                                                font_size: "12",
+                                                font_size: "13",
                                                 font_weight: if is_hovered { "700" } else { "500" },
-                                                style: "paint-order: stroke; stroke: #001829; stroke-width: 3px;",
+                                                style: "paint-order: stroke; stroke: #001829; stroke-width: 3px; user-select: none;",
                                                 "{label}"
                                             }
                                         }
