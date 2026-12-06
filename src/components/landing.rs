@@ -3,7 +3,6 @@ use frosh::prelude::*;
 use crate::components::{CategoryLabel, DownloadButton};
 use crate::data::languages::languages_data;
 use crate::i18n::{autonym, get_language_title, t, t_path};
-use crate::islands::LanguageMap;
 use crate::types::LanguageNode;
 
 #[component]
@@ -60,7 +59,28 @@ pub fn MainBlock(lang: String) -> Element {
                 "{subtitle}"
             }
             div { class: "language-group",
-                LanguageMap { base_nodes, lang }
+                JsIsland {
+                    module: "LanguageMap",
+                    export: Some("default".to_owned()),
+                    props: serde_json::json!({ "baseNodes": base_nodes, "lang": lang }),
+                    div { class: "language-map-container", style: "min-height: 412px;",
+                        div {
+                            class: "fallback",
+                            style: "display: flex; flex-wrap: wrap; gap: 8px; padding: 32px;",
+                            for node in &base_nodes {
+                                a {
+                                    key: "{node.code}",
+                                    class: "download-button",
+                                    href: "/{lang}/language/{node.code}/",
+                                    title: "{node.title}",
+                                    div { class: "button-text",
+                                        span { "{node.autonym}" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

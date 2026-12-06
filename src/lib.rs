@@ -48,7 +48,6 @@ mod tests {
         let island_names: Vec<&str> = ISLAND_MANIFEST.iter().map(|i| i.name).collect();
         assert!(island_names.contains(&"SearchForm"));
         assert!(island_names.contains(&"TtsTest"));
-        assert!(island_names.contains(&"LanguageMap"));
     }
 
     #[tokio::test]
@@ -76,7 +75,7 @@ mod tests {
         assert!(home_html.starts_with("<!DOCTYPE html>"));
         assert!(home_html.contains("<html lang=\"en\" dir=\"ltr\">"));
         assert!(home_html.contains("data-frosh-island=\"SearchForm\""));
-        assert!(home_html.contains("data-frosh-island=\"LanguageMap\""));
+        assert!(home_html.contains("data-frosh-js-island=\"LanguageMap\""));
         assert!(home_html.contains("/styles.css?__frosh="));
         assert!(home_html.contains("Divvun Keyboards"));
         assert!(home_html.contains("Divvun Manager"));

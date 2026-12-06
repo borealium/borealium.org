@@ -2,7 +2,9 @@
   "imports": {
     "@divvun/keyboard": "jsr:@divvun/keyboard@^0.1.1",
     "preact": "npm:preact@^10.29.1",
-    "preact-render-to-string": "npm:preact-render-to-string@^6.5.13"
+    "preact-render-to-string": "npm:preact-render-to-string@^6.5.13",
+    "d3": "npm:d3@^7.9.0",
+    "cbor2": "npm:cbor2@^1.12.0"
   },
   "compilerOptions": {
     "jsx": "react-jsx",
