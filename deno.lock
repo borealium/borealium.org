@@ -1,0 +1,39 @@
+{
+  "version": "5",
+  "specifiers": {
+    "jsr:@divvun/keyboard@~0.1.1": "0.1.1",
+    "jsr:@std/yaml@1": "1.3.0",
+    "npm:preact-render-to-string@^6.5.13": "6.7.0_preact@10.29.8",
+    "npm:preact@^10.29.1": "10.29.8"
+  },
+  "jsr": {
+    "@divvun/keyboard@0.1.1": {
+      "integrity": "807b69bf6dbdadeff9c24ccd2a0dce71276de5e9f00d106f331e58dc3440cd38",
+      "dependencies": [
+        "jsr:@std/yaml",
+        "npm:preact"
+      ]
+    },
+    "@std/yaml@1.3.0": {
+      "integrity": "b250103854378b8b36cbff0fe95aec017d3d9ce86b489c67605180c602fb4922"
+    }
+  },
+  "npm": {
+    "preact-render-to-string@6.7.0_preact@10.29.8": {
+      "integrity": "sha512-Z4WR8fmLMRpdYqJ9i7vrlXSsSrxVJydwrkEXHapexfARbWfGb7vGcnvNQnIzN0cXciMVOlz/XLoiMCi9gUsy9Q==",
+      "dependencies": [
+        "preact"
+      ]
+    },
+    "preact@10.29.8": {
+      "integrity": "sha512-ej2aVZ+vZ8WO7tvlQWRM9N63A0KzF9q4mWJfDUHgYaIofWY9hu74QdnQrjoPMmZi2/nZ5gN0bJCQF49xQqx09Q=="
+    }
+  },
+  "workspace": {
+    "dependencies": [
+      "jsr:@divvun/keyboard@~0.1.1",
+      "npm:preact-render-to-string@^6.5.13",
+      "npm:preact@^10.29.1"
+    ]
+  }
+}

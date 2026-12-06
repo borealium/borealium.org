@@ -1,3 +1,4 @@
+use crate::data::keyboard::KeyboardPageData;
 use crate::markdown::{ParsedDoc, ParsedPost};
 use crate::types::{Resource, SearchResult, SimplePost};
 
@@ -12,6 +13,7 @@ pub struct PageMeta {
 pub struct AppState {
     pub lang: String,
     pub resource: Option<Resource>,
+    pub keyboard: Option<KeyboardPageData>,
     pub doc: Option<ParsedDoc>,
     pub post: Option<ParsedPost>,
     pub recent_posts: Vec<SimplePost>,
@@ -25,6 +27,7 @@ impl Default for AppState {
         Self {
             lang: "en".to_owned(),
             resource: None,
+            keyboard: None,
             doc: None,
             post: None,
             recent_posts: Vec::new(),

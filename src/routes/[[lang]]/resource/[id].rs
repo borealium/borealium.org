@@ -2,6 +2,7 @@ use frosh::prelude::*;
 
 use crate::components::{Aside, CategoryLabel, DownloadButton, LanguageTag};
 use crate::data::categories::get_ui_categories;
+use crate::data::keyboard::load_keyboard_preview;
 use crate::data::languages::languages_data;
 use crate::data::resources::get_resource_by_id;
 use crate::data::tts_config::get_tts_config;
@@ -17,7 +18,13 @@ pub async fn get(mut ctx: Context<AppState>) -> RouteResult {
         return Err(HttpError::not_found(format!("Resource not found: {id}")).into());
     };
     let lang = ctx.state().lang.clone();
+    let keyboard = if resource.category == "keyboard-layouts" && resource.id != "divvun-keyboard" {
+        load_keyboard_preview(&resource.id, &lang).await
+    } else {
+        None
+    };
     ctx.state_mut().resource = Some(resource);
+    ctx.state_mut().keyboard = keyboard;
     ctx.state_mut().recent_posts = get_recent_posts(&lang, 3);
     ctx.page().await
 }
@@ -92,11 +99,17 @@ pub async fn page(ctx: Context<AppState>) -> Element {
         .is_some_and(|r| r.platforms.iter().any(|p| p == "macos" || p == "windows"));
 
     let news_label = t(&lang, "news", "News");
+    let keyboard_data = ctx.state().keyboard.clone();
 
     rsx! {
         Head {
             title { "{name} | Borealium" }
             meta { name: "description", content: "{meta_desc}" }
+            if let Some(ref kbd_data) = keyboard_data
+                && !kbd_data.css.is_empty()
+            {
+                style { dangerous_inner_html: "{kbd_data.css}" }
+            }
         }
         div { class: "resource",
             div { class: "content-wrapper",
@@ -234,6 +247,19 @@ pub async fn page(ctx: Context<AppState>) -> Element {
                                         }
                                     }
                                 }
+                            }
+                        }
+                    }
+
+                    if let Some(ref kbd_data) = keyboard_data {
+                        div { class: "keyboard-embed section",
+                            h3 { "{res_t(\"keyboard-layout\", \"Keyboard layout\")}" }
+                            JsIsland {
+                                module: "KeyboardPicker",
+                                export: Some("default".to_owned()),
+                                props: kbd_data.props.clone(),
+                                ssr_html: kbd_data.ssr_html.clone(),
+                                div { class: "keyboard-loading", "Loading keyboard preview..." }
                             }
                         }
                     }

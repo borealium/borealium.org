@@ -13,10 +13,10 @@ This branch is the Rust/WASM **Frosh** port of https://borealium.org/.
 # Run unit & integration tests (SSR, routes, Fluent l10n, markdawn docs, search API)
 cargo test
 
-# Build WASM islands + hashed assets + native server binary
+# Build WASM + JS islands (`KeyboardPicker` via `@divvun/keyboard`) + hashed assets + native server binary
 frosh build --project-dir .
 
-# Run the server (default http://0.0.0.0:8000)
+# Run the server (default http://0.0.0.0:8000; requires `deno` on PATH for @divvun/keyboard JsBridge)
 cargo run
 ```
 
