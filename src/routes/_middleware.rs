@@ -26,9 +26,7 @@ pub fn middleware() -> SharedMiddleware<AppState> {
         }
 
         let lang_param = ctx.param("lang").map(ToOwned::to_owned);
-        let url_has_lang = lang_param
-            .as_deref()
-            .is_some_and(is_valid_language);
+        let url_has_lang = lang_param.as_deref().is_some_and(is_valid_language);
 
         let lang = if url_has_lang {
             lang_param.clone().expect("checked")

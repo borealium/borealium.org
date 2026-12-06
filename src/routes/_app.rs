@@ -18,9 +18,11 @@ pub fn app_wrapper(ctx: &Context<AppState>, children: Element) -> Element {
         .title
         .as_deref()
         .unwrap_or("Borealium - Language Technology Resources");
-    let description = state.meta.description.as_deref().unwrap_or(
-        "Language technology tools and resources for Nordic and minority languages",
-    );
+    let description = state
+        .meta
+        .description
+        .as_deref()
+        .unwrap_or("Language technology tools and resources for Nordic and minority languages");
     let image = state
         .meta
         .image

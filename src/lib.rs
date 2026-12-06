@@ -1,4 +1,5 @@
 pub mod islands;
+pub mod routes;
 pub mod types;
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -17,8 +18,6 @@ pub mod search;
 pub mod state;
 
 pub mod generated {
-    include!(concat!(env!("OUT_DIR"), "/routes_manifest.rs"));
-    include!(concat!(env!("OUT_DIR"), "/fs_router.rs"));
     include!(concat!(env!("OUT_DIR"), "/islands_manifest.rs"));
     include!(concat!(env!("OUT_DIR"), "/island_registry.rs"));
 }
@@ -28,7 +27,8 @@ mod tests {
     use frosh::poem::http::{StatusCode, header};
 
     use crate::app::build_app;
-    use crate::generated::{ISLAND_MANIFEST, ROUTE_MANIFEST};
+    use crate::generated::ISLAND_MANIFEST;
+    use crate::routes::ROUTE_MANIFEST;
 
     #[test]
     fn build_script_discovers_all_routes_and_islands() {

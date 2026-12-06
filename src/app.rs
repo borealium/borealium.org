@@ -27,7 +27,7 @@ pub fn build_app_with_dist(dist_dir: Option<&Path>) -> App<AppState> {
 
     let mut app = App::<AppState>::new()
         .asset_manifest(manifest)
-        .rsx_app_wrapper(crate::generated::__frosh_routes::_conv_1::app_wrapper)
+        .rsx_app_wrapper(crate::routes::_app::app_wrapper)
         .with(
             trailing_slashes(TrailingSlash::Always)
                 .with_status(StatusCode::MOVED_PERMANENTLY)
@@ -47,7 +47,7 @@ pub fn build_app_with_dist(dist_dir: Option<&Path>) -> App<AppState> {
 
     app = app
         .with(static_files(&static_dir))
-        .fs_routes(crate::generated::build_fs_router())
+        .fs_routes(crate::routes::build_fs_router())
         .not_found(|mut ctx: Context<AppState>| async move {
             let path = ctx.url().path().to_owned();
             let first = path.trim_start_matches('/').split('/').next().unwrap_or("");

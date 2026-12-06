@@ -26,9 +26,7 @@ fn link_type_badge(link_type: Option<&LinkType>, lang: &str) -> Option<(String, 
     let r = |key: &str| t_path(lang, "_includes/resource", key, key);
     match link_type? {
         LinkType::AppleAppStore => Some((r("for-apple-app-store"), "/static/images/ios-logo.png")),
-        LinkType::GooglePlayStore => {
-            Some((r("for-play-store"), "/static/images/android-logo.png"))
-        }
+        LinkType::GooglePlayStore => Some((r("for-play-store"), "/static/images/android-logo.png")),
         LinkType::MacOs => Some((r("for-macos"), "/static/images/macos-logo.png")),
         LinkType::Windows => Some((r("for-windows"), "/static/images/windows-logo.png")),
         LinkType::Normal => None,
@@ -88,11 +86,10 @@ pub async fn page(ctx: Context<AppState>) -> Element {
             .release
             .as_ref()
             .is_some_and(|r| r.platforms.iter().any(|p| p == "mobile"));
-    let is_on_dm = resource.release.as_ref().is_some_and(|r| {
-        r.platforms
-            .iter()
-            .any(|p| p == "macos" || p == "windows")
-    });
+    let is_on_dm = resource
+        .release
+        .as_ref()
+        .is_some_and(|r| r.platforms.iter().any(|p| p == "macos" || p == "windows"));
 
     let news_label = t(&lang, "news", "News");
 
