@@ -1,24 +1,24 @@
-# borealium
+# borealium (Frosh port)
 
 Borealium gathers all tools and language support for small Nordic languages in
 one place. One can search, choose a language below, or just explore everything
 available: spelling checkers, grammar checkers, dictionaries, keyboards and
 more. Almost everything is for free, and built with open source.
 
-This is the source code for the website https://borealium.org/
+This branch is the Rust/WASM **Frosh** port of https://borealium.org/.
 
 ### Developing this website
 
-Make sure to install Deno:
-https://docs.deno.com/runtime/getting_started/installation
+```bash
+# Run unit & integration tests (SSR, routes, Fluent l10n, markdawn docs, search API)
+cargo test
 
-Then start the project in development mode:
+# Build WASM islands + hashed assets + native server binary
+frosh build --project-dir .
 
+# Run the server (default http://0.0.0.0:8000)
+cargo run
 ```
-deno task dev
-```
-
-This will watch the project directory and restart as necessary.
 
 ## Site analytics
 

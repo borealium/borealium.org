@@ -5,9 +5,11 @@
 .env.production.local
 .env.local
 
-# Fresh build directory
+# Build directories
+target/
+dist/
+static/styles.css
 _fresh/
-# npm + other dependencies
 node_modules/
 vendor/
 

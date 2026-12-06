@@ -1,46 +1,24 @@
-# Build stage
-FROM denoland/deno:2.6.8 AS builder
+FROM rust:1-bookworm AS builder
 
 WORKDIR /app
+RUN rustup target add wasm32-unknown-unknown
+RUN cargo install wasm-bindgen-cli --version 0.2.118
 
-# Copy dependency files first for better caching
-COPY deno.json deno.lock ./
+COPY . .
+RUN cargo build --release
 
-# Copy source files needed for build
-COPY main.ts client.ts utils.ts vite.config.ts ./
-COPY assets/ ./assets/
-COPY components/ ./components/
-COPY content/ ./content/
-COPY data/ ./data/
-COPY islands/ ./islands/
-COPY lib/ ./lib/
-COPY locales/ ./locales/
-COPY resources/ ./resources/
-COPY routes/ ./routes/
-COPY static/ ./static/
-COPY types/ ./types/
-
-# Cache dependencies and build
-RUN deno install
-RUN deno task build
-
-# Runtime stage
-FROM denoland/deno:2.6.8
-
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 
-# Copy built artifacts
-COPY --from=builder /app/_fresh/ ./_fresh/
+COPY --from=builder /app/target/release/borealium /app/borealium
+COPY --from=builder /app/static /app/static
+COPY --from=builder /app/locales /app/locales
+COPY --from=builder /app/resources /app/resources
+COPY --from=builder /app/content /app/content
+COPY --from=builder /app/data /app/data
 
-# Copy runtime files
-COPY --from=builder /app/deno.json ./
-COPY --from=builder /app/deno.lock ./
-COPY --from=builder /app/static/ ./static/
-COPY --from=builder /app/locales/ ./locales/
-COPY --from=builder /app/content/ ./content/
-COPY --from=builder /app/data/ ./data/
-COPY --from=builder /app/resources/ ./resources/
-
+ENV PORT=8000
 EXPOSE 8000
 
-CMD ["deno", "serve", "-A", "_fresh/server.js"]
+CMD ["/app/borealium"]

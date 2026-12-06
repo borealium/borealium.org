@@ -1,0 +1,1360 @@
+[
+  {
+    "id": "divvun-keyboard",
+    "resourceLang": "mul",
+    "languages": [],
+    "category": "keyboard-layouts",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "apple-app-store",
+        "url": "https://apps.apple.com/app/divvun-keyboards/id948386025"
+      },
+      {
+        "type": "google-play-store",
+        "url": "https://play.google.com/store/apps/details?id=no.uit.giella.keyboards.Sami"
+      },
+      {
+        "type": "apple-app-store",
+        "url": "https://apps.apple.com/us/app/divvun-dev-keyboards/id1518256662"
+      },
+      {
+        "type": "google-play-store",
+        "url": "https://play.google.com/store/apps/details?id=no.uit.giella.keyboards.dev"
+      }
+    ]
+  },
+  {
+    "id": "divvun-manager",
+    "resourceLang": "mul",
+    "languages": [],
+    "category": "package-management",
+    "moreInfo": true,
+    "release": {
+      "platforms": [
+        "windows",
+        "macos"
+      ]
+    },
+    "documentationUrl": "/doc/divvun-manager/",
+    "links": [
+      {
+        "type": "windows",
+        "url": "https://pahkat.uit.no/divvun-installer/download/divvun-installer?platform=windows"
+      },
+      {
+        "type": "macos",
+        "url": "https://pahkat.uit.no/divvun-installer/download/divvun-installer?platform=macos"
+      }
+    ]
+  },
+  {
+    "id": "divvunspell-libreoffice",
+    "resourceLang": "mul",
+    "languages": [],
+    "category": "speller-engines",
+    "moreInfo": true,
+    "release": {
+      "platforms": [
+        "macos"
+      ]
+    },
+    "links": [
+      {
+        "type": "macos",
+        "url": "https://extensions.libreoffice.org/en/extensions/show/27383"
+      }
+    ]
+  },
+  {
+    "id": "fao-browser-asr",
+    "resourceLang": "fao",
+    "languages": [
+      "fo"
+    ],
+    "category": "speech-recognition",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://mtd.setur.fo/en/talukennari-til-kaga/"
+      }
+    ]
+  },
+  {
+    "id": "fao-dictus-asr",
+    "resourceLang": "fao",
+    "languages": [
+      "fo"
+    ],
+    "category": "speech-recognition",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://dictus.dk/vare/dictus-sun-fo/"
+      }
+    ]
+  },
+  {
+    "id": "fao-fid",
+    "resourceLang": "fao",
+    "languages": [
+      "fo"
+    ],
+    "category": "wordinfl",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://bendingar.fo/"
+      }
+    ]
+  },
+  {
+    "id": "fao-foen-ms-mt",
+    "resourceLang": "fao",
+    "languages": [
+      "fo"
+    ],
+    "category": "mt",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://www.bing.com/translator?to=fo&setlang=en"
+      },
+      {
+        "type": "normal",
+        "url": "https://www.bing.com/translator?from=fo&to=en"
+      }
+    ]
+  },
+  {
+    "id": "fao-foenmt",
+    "resourceLang": "fao",
+    "languages": [
+      "fo"
+    ],
+    "category": "mt",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://huggingface.co/spaces/barbaroo/English-Faroese"
+      }
+    ]
+  },
+  {
+    "id": "fao-googlemt",
+    "resourceLang": "fao",
+    "languages": [
+      "fo"
+    ],
+    "category": "mt",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://translate.google.com/?sl=fo"
+      }
+    ]
+  },
+  {
+    "id": "fao-korp",
+    "resourceLang": "fao",
+    "languages": [
+      "fo"
+    ],
+    "category": "korp",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/korp/fao"
+      }
+    ]
+  },
+  {
+    "id": "fao-malradid",
+    "resourceLang": "fao",
+    "languages": [
+      "fo"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://malrad.fo/ordalistar"
+      }
+    ]
+  },
+  {
+    "id": "fao-online-speller",
+    "resourceLang": "fao",
+    "languages": [
+      "fo"
+    ],
+    "category": "spellers",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://divvun.uit.no/?lang=fo"
+      }
+    ]
+  },
+  {
+    "id": "fao-sprotin",
+    "resourceLang": "fao",
+    "languages": [
+      "fo"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://sprotin.fo/"
+      }
+    ]
+  },
+  {
+    "id": "fao-stavseting",
+    "resourceLang": "fao",
+    "languages": [
+      "fo"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://malrad.fo/stavsetingarordabokin"
+      }
+    ]
+  },
+  {
+    "id": "fao-voisit-asr",
+    "resourceLang": "fao",
+    "languages": [
+      "fo"
+    ],
+    "category": "speech-recognition",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://voisit.fo/"
+      },
+      {
+        "type": "apple-app-store",
+        "url": "https://apps.apple.com/dk/app/voisit/id6459887023?l=da"
+      },
+      {
+        "type": "google-play-store",
+        "url": "https://play.google.com/store/apps/details?id=net.isolveit.voisit"
+      }
+    ]
+  },
+  {
+    "id": "fit-dictionary",
+    "resourceLang": "fit",
+    "languages": [
+      "fit"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://xn--sprk-soa.isof.se/me%C3%A4nkieli/"
+      }
+    ]
+  },
+  {
+    "id": "fit-korp",
+    "resourceLang": "fit",
+    "languages": [
+      "fit"
+    ],
+    "category": "korp",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/korp/fit"
+      }
+    ]
+  },
+  {
+    "id": "fit-nds",
+    "resourceLang": "fit",
+    "languages": [
+      "fit"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://sanat.oahpa.no/fit/swe/"
+      }
+    ]
+  },
+  {
+    "id": "fit-online-speller",
+    "resourceLang": "fit",
+    "languages": [
+      "fit"
+    ],
+    "category": "spellers",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://divvun.org/proofing/online-speller.html?lang=fit"
+      }
+    ]
+  },
+  {
+    "id": "fkv-korp",
+    "resourceLang": "fkv",
+    "languages": [
+      "fkv"
+    ],
+    "category": "korp",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/korp/fao"
+      }
+    ]
+  },
+  {
+    "id": "fkv-mjoukko",
+    "resourceLang": "fkv",
+    "languages": [
+      "fkv"
+    ],
+    "category": "langlearning",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://kvensk.uit.no/"
+      }
+    ]
+  },
+  {
+    "id": "fkv-nds",
+    "resourceLang": "fkv",
+    "languages": [
+      "fkv"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://sanat.oahpa.no/"
+      }
+    ]
+  },
+  {
+    "id": "fkv-oahpa",
+    "resourceLang": "fkv",
+    "languages": [
+      "fkv"
+    ],
+    "category": "langlearning",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://oahpa.no/kveeni"
+      }
+    ]
+  },
+  {
+    "id": "fkv-online-speller",
+    "resourceLang": "fkv",
+    "languages": [
+      "fkv"
+    ],
+    "category": "spellers",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://divvun.org/proofing/online-speller.html?lang=fkv"
+      }
+    ]
+  },
+  {
+    "id": "gramdivvun",
+    "resourceLang": "mul",
+    "languages": [
+      "fo",
+      "se",
+      "sma",
+      "smj",
+      "smn"
+    ],
+    "category": "grammar-checkers",
+    "moreInfo": true,
+    "release": {
+      "platforms": [
+        "macos",
+        "windows",
+        "mobile",
+        "linux"
+      ],
+      "authors": []
+    },
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://appsource.microsoft.com/nb-no/product/office/WA200001000?src=office&amp;tab=Overview"
+      },
+      {
+        "type": "normal",
+        "url": "https://workspace.google.com/marketplace/app/divvun_grammar_checker/164222088507"
+      }
+    ]
+  },
+  {
+    "id": "isl-arnastofnun-hyph",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "hyphenators",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://malvinnsla.arnastofnun.is/"
+      }
+    ]
+  },
+  {
+    "id": "isl-bin",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "wordinfl",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://bin.arnastofnun.is/"
+      }
+    ]
+  },
+  {
+    "id": "isl-googlemt",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "mt",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://translate.google.com/?sl=is"
+      }
+    ]
+  },
+  {
+    "id": "isl-korp",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "korp",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://malheildir.arnastofnun.is/"
+      }
+    ]
+  },
+  {
+    "id": "isl-lexia",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://lexia.arnastofnun.is/"
+      }
+    ]
+  },
+  {
+    "id": "isl-malid",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://malid.is/"
+      }
+    ]
+  },
+  {
+    "id": "isl-malstadur",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "grammar-checkers",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://malstadur.mideind.is/"
+      }
+    ]
+  },
+  {
+    "id": "isl-misdict",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://m.is/ordabok"
+      }
+    ]
+  },
+  {
+    "id": "isl-mismt",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "mt",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://m.is/thyding"
+      }
+    ]
+  },
+  {
+    "id": "isl-nutima-ob",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://islenskordabok.arnastofnun.is/"
+      }
+    ]
+  },
+  {
+    "id": "isl-puki",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "spellers",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://puki.is/"
+      }
+    ]
+  },
+  {
+    "id": "isl-tiro",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "text-to-speech",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://tiro.is/talgerving"
+      }
+    ]
+  },
+  {
+    "id": "isl-velthyding",
+    "resourceLang": "isl",
+    "languages": [
+      "is"
+    ],
+    "category": "mt",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://velthyding.is/"
+      }
+    ]
+  },
+  {
+    "id": "islex",
+    "resourceLang": "mul",
+    "languages": [
+      "da",
+      "fi",
+      "fo",
+      "is",
+      "nb",
+      "nn",
+      "sv"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://islex.arnastofnun.is/"
+      }
+    ]
+  },
+  {
+    "id": "kal-dictionaries",
+    "resourceLang": "kal",
+    "languages": [
+      "kl"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://ordbog.gl/"
+      }
+    ]
+  },
+  {
+    "id": "kal-googlemt",
+    "resourceLang": "kal",
+    "languages": [
+      "kl"
+    ],
+    "category": "mt",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://translate.google.com/?sl=kl"
+      }
+    ]
+  },
+  {
+    "id": "kal-learngrl",
+    "resourceLang": "kal",
+    "languages": [
+      "kl"
+    ],
+    "category": "langlearning",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://learngreenlandic.com/welcome/"
+      }
+    ]
+  },
+  {
+    "id": "kal-martha-tts",
+    "resourceLang": "kal",
+    "languages": [
+      "kl"
+    ],
+    "category": "text-to-speech",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://oqaasileriffik.gl/en/langtech/martha/"
+      },
+      {
+        "type": "normal",
+        "url": "https://oqaasileriffik.gl/oqaaserpassualerineq/martha/"
+      },
+      {
+        "type": "normal",
+        "url": "https://oqaasileriffik.gl/da/sprogteknologi/martha/"
+      }
+    ]
+  },
+  {
+    "id": "kal-mt",
+    "resourceLang": "kal",
+    "languages": [
+      "kl"
+    ],
+    "category": "mt",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://nutserut.gl/"
+      }
+    ]
+  },
+  {
+    "id": "kal-online-speller",
+    "resourceLang": "kal",
+    "languages": [
+      "kl"
+    ],
+    "category": "spellers",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://divvun.uit.no/?lang=kl"
+      }
+    ]
+  },
+  {
+    "id": "krl-dictionary",
+    "resourceLang": "krl",
+    "languages": [
+      "krl"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://kaino.kotus.fi/kks/"
+      },
+      {
+        "type": "normal",
+        "url": "https://kotus.fi/sanakirjat/karjalan-kielen-sanakirja/"
+      }
+    ]
+  },
+  {
+    "id": "newamigos",
+    "resourceLang": "mul",
+    "languages": [
+      "fkv",
+      "se",
+      "sje",
+      "sju",
+      "sma",
+      "smj",
+      "sms"
+    ],
+    "category": "langlearning",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "apple-app-store",
+        "url": "https://apps.apple.com/ua/app/new-amigos/id1496189775"
+      },
+      {
+        "type": "google-play-store",
+        "url": "https://play.google.com/store/apps/details?id=com.newamigos"
+      },
+      {
+        "type": "normal",
+        "url": "https://newamigos.com/"
+      }
+    ]
+  },
+  {
+    "id": "satni",
+    "resourceLang": "mul",
+    "languages": [
+      "se",
+      "sma",
+      "smj",
+      "smn",
+      "sms"
+    ],
+    "category": "dictionaries",
+    "tags": [
+      "satni",
+      "baakoe"
+    ],
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://satni.org/"
+      }
+    ]
+  },
+  {
+    "id": "sjd-nds",
+    "resourceLang": "sjd",
+    "languages": [
+      "sjd"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://sanj.oahpa.no/"
+      }
+    ]
+  },
+  {
+    "id": "sje-nds",
+    "resourceLang": "sje",
+    "languages": [
+      "sje"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://bahkogirrje.oahpa.no/"
+      }
+    ]
+  },
+  {
+    "id": "sje-online-speller",
+    "resourceLang": "sje",
+    "languages": [
+      "sje"
+    ],
+    "category": "spellers",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://divvun.org/proofing/online-speller.html?lang=sje"
+      }
+    ]
+  },
+  {
+    "id": "sje-sjelex",
+    "resourceLang": "sje",
+    "languages": [
+      "sje"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://sjelex.keeleressursid.ee/"
+      }
+    ]
+  },
+  {
+    "id": "skuolfi",
+    "resourceLang": "mul",
+    "languages": [
+      "se",
+      "fi"
+    ],
+    "category": "dictionaries",
+    "tags": [
+      "skuolfi",
+      "dictionary"
+    ],
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://satnegirji.skuolfi.org/"
+      },
+      {
+        "type": "normal",
+        "url": "https://github.com/guovza/satnegirji.www"
+      }
+    ]
+  },
+  {
+    "id": "sma-gielese",
+    "resourceLang": "sma",
+    "languages": [
+      "sma"
+    ],
+    "category": "langlearning",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gielese.no/"
+      }
+    ]
+  },
+  {
+    "id": "sma-korp",
+    "resourceLang": "sma",
+    "languages": [
+      "sma"
+    ],
+    "category": "korp",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/korp/"
+      }
+    ]
+  },
+  {
+    "id": "sma-nds",
+    "resourceLang": "sma",
+    "languages": [
+      "sma"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://baakoeh.oahpa.no/"
+      }
+    ]
+  },
+  {
+    "id": "sma-oahpa",
+    "resourceLang": "sma",
+    "languages": [
+      "sma"
+    ],
+    "category": "langlearning",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://oahpa.no/aarjel"
+      }
+    ]
+  },
+  {
+    "id": "sma-online-speller",
+    "resourceLang": "sma",
+    "languages": [
+      "sma"
+    ],
+    "category": "spellers",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://divvun.uit.no/?lang=sma"
+      }
+    ]
+  },
+  {
+    "id": "sme-googlemt",
+    "resourceLang": "sme",
+    "languages": [
+      "se"
+    ],
+    "category": "mt",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://translate.google.com/?sl=se"
+      }
+    ]
+  },
+  {
+    "id": "sme-jounivest-smefin",
+    "resourceLang": "sme",
+    "languages": [
+      "se"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://dicts.uit.no/dicts/Jouni_A_Vest_neahttasatnegirji.html"
+      }
+    ]
+  },
+  {
+    "id": "sme-jounivest",
+    "resourceLang": "sme",
+    "languages": [
+      "se"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://dicts.uit.no/dicts/Jouni_A_Vest_nettisanakirja.html"
+      }
+    ]
+  },
+  {
+    "id": "sme-juridisk",
+    "resourceLang": "sme",
+    "languages": [
+      "se"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "http://gtweb.uit.no/old-webdict/term/index.html"
+      }
+    ]
+  },
+  {
+    "id": "sme-korp",
+    "resourceLang": "sme",
+    "languages": [
+      "se"
+    ],
+    "category": "korp",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/korp/"
+      }
+    ]
+  },
+  {
+    "id": "sme-mt",
+    "resourceLang": "sme",
+    "languages": [
+      "se"
+    ],
+    "category": "mt",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://jorgal.uit.no/"
+      }
+    ]
+  },
+  {
+    "id": "sme-nds-fin",
+    "resourceLang": "sme",
+    "languages": [
+      "se"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://sanit.oahpa.no/sme/fin/"
+      }
+    ]
+  },
+  {
+    "id": "sme-nds-nob",
+    "resourceLang": "sme",
+    "languages": [
+      "se"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://sanit.oahpa.no/sme/nob/"
+      }
+    ]
+  },
+  {
+    "id": "sme-nds-smn",
+    "resourceLang": "sme",
+    "languages": [
+      "se"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://sanit.oahpa.no/sme/smn/"
+      }
+    ]
+  },
+  {
+    "id": "sme-nds-spa",
+    "resourceLang": "sme",
+    "languages": [
+      "se"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://sanit.oahpa.no/spa/sme/"
+      }
+    ]
+  },
+  {
+    "id": "sme-oahpa",
+    "resourceLang": "sme",
+    "languages": [
+      "se"
+    ],
+    "category": "langlearning",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://oahpa.no/davvi"
+      }
+    ]
+  },
+  {
+    "id": "sme-online-speller",
+    "resourceLang": "sme",
+    "languages": [
+      "se"
+    ],
+    "category": "spellers",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://divvun.uit.no/?lang=se"
+      }
+    ]
+  },
+  {
+    "id": "smi-mt",
+    "resourceLang": "mul",
+    "languages": [
+      "se",
+      "sma",
+      "smj",
+      "smn"
+    ],
+    "category": "mt",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/mt/"
+      }
+    ]
+  },
+  {
+    "id": "smj-kintelnob",
+    "resourceLang": "smj",
+    "languages": [
+      "smj"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/old-webdict/ak/nob2smj/index.html"
+      },
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/old-webdict/lulesamisk_ordbok_offline.zip"
+      }
+    ]
+  },
+  {
+    "id": "smj-kintelsmj",
+    "resourceLang": "smj",
+    "languages": [
+      "smj"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/old-webdict/ak/smj2nob/index.html"
+      },
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/old-webdict/lulesamisk_ordbok_offline.zip"
+      }
+    ]
+  },
+  {
+    "id": "smj-korp",
+    "resourceLang": "smj",
+    "languages": [
+      "smj"
+    ],
+    "category": "korp",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/korp/"
+      }
+    ]
+  },
+  {
+    "id": "smj-online-speller",
+    "resourceLang": "smj",
+    "languages": [
+      "smj"
+    ],
+    "category": "spellers",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://divvun.uit.no/?lang=smj"
+      }
+    ]
+  },
+  {
+    "id": "smn-korp",
+    "resourceLang": "smn",
+    "languages": [
+      "smn"
+    ],
+    "category": "korp",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/korp/?mode=smn#?lang=en"
+      }
+    ]
+  },
+  {
+    "id": "smn-nds",
+    "resourceLang": "smn",
+    "languages": [
+      "smn"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://saanih.oahpa.no/"
+      }
+    ]
+  },
+  {
+    "id": "smn-oahpa",
+    "resourceLang": "smn",
+    "languages": [
+      "smn"
+    ],
+    "category": "langlearning",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://oahpa.no/aanaar/"
+      }
+    ]
+  },
+  {
+    "id": "smn-online-speller",
+    "resourceLang": "smn",
+    "languages": [
+      "smn"
+    ],
+    "category": "spellers",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://divvun.uit.no/?lang=smn"
+      }
+    ]
+  },
+  {
+    "id": "sms-korp",
+    "resourceLang": "sms",
+    "languages": [
+      "sms"
+    ],
+    "category": "korp",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/korp/sms"
+      }
+    ]
+  },
+  {
+    "id": "sms-nds",
+    "resourceLang": "sms",
+    "languages": [
+      "sms"
+    ],
+    "category": "dictionaries",
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://saan.oahpa.no/"
+      }
+    ]
+  },
+  {
+    "id": "sms-oahpa",
+    "resourceLang": "sms",
+    "languages": [
+      "sms"
+    ],
+    "category": "langlearning",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://oahpa.no/nuorti/"
+      }
+    ]
+  },
+  {
+    "id": "sms-online-speller",
+    "resourceLang": "sms",
+    "languages": [
+      "sms"
+    ],
+    "category": "spellers",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://divvun.uit.no/?lang=sms"
+      }
+    ]
+  },
+  {
+    "id": "tartumt",
+    "resourceLang": "mul",
+    "languages": [
+      "se",
+      "sma",
+      "smj",
+      "smn",
+      "sms",
+      "sjd",
+      "sje"
+    ],
+    "category": "mt",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://neurotolge.ee/"
+      }
+    ]
+  },
+  {
+    "id": "webdict",
+    "resourceLang": "mul",
+    "languages": [
+      "se",
+      "sje",
+      "sma",
+      "smj",
+      "smn",
+      "sms"
+    ],
+    "category": "dictionaries",
+    "tags": [
+      "satni",
+      "baakoe"
+    ],
+    "moreInfo": true,
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://gtweb.uit.no/webdict/"
+      }
+    ]
+  },
+  {
+    "id": "yid-dictionary",
+    "resourceLang": "yid",
+    "languages": [
+      "yi"
+    ],
+    "category": "dictionaries",
+    "links": [
+      {
+        "type": "normal",
+        "url": "https://xn--sprk-soa.isof.se/jiddisch/"
+      }
+    ]
+  }
+]

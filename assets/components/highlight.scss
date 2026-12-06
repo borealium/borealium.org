@@ -107,3 +107,16 @@ pre {
 .hljs-link {
   text-decoration: underline;
 }
+
+// markdawn / ntreesitter custom highlight elements
+pre code {
+  a-k, a-kw { color: #c678dd; }
+  a-s, a-st { color: #98c379; }
+  a-c, a-co { color: #5c6370; font-style: italic; }
+  a-f, a-fn { color: #61aeee; }
+  a-t, a-ty { color: #e6c07b; }
+  a-n, a-num { color: #d19a66; }
+  a-v, a-pr, a-at { color: #e06c75; }
+  a-o, a-p { color: #abb2bf; }
+  a-cn, a-b { color: #56b6c2; }
+}
