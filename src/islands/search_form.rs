@@ -1,24 +1,24 @@
 use frosh::prelude::*;
-#[cfg(target_arch = "wasm32")]
+#[cfg(browser)]
 use serde::Deserialize;
 
 use crate::types::SearchResult;
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(browser)]
 #[derive(Deserialize)]
 struct SearchApiResponse {
     #[serde(default)]
     results: Vec<SearchResult>,
 }
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(browser)]
 fn encode_uri_component(input: &str) -> String {
     js_sys::encode_uri_component(input)
         .as_string()
         .unwrap_or_else(|| input.to_owned())
 }
 
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(server)]
 fn encode_uri_component(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for b in input.bytes() {
@@ -56,7 +56,7 @@ pub fn SearchForm(lang: String, see_more_text: String, initial_query: String) ->
         div {
             class: "search-wrapper",
             onclick: move |_| {
-                #[cfg(target_arch = "wasm32")]
+                #[cfg(browser)]
                 if let Some(doc) = web_sys::window().and_then(|w| w.document()) {
                     if let Ok(Some(nav)) = doc.query_selector(".nav-control") {
                         let _ = nav.class_list().add_1("search-visible");
@@ -98,7 +98,7 @@ pub fn SearchForm(lang: String, see_more_text: String, initial_query: String) ->
                         show_popover.set(true);
                     },
                     onblur: move |_| {
-                        #[cfg(target_arch = "wasm32")]
+                        #[cfg(browser)]
                         {
                             let mut show_pop = show_popover;
                             let cb = wasm_bindgen::closure::Closure::once(move || {
@@ -134,7 +134,7 @@ pub fn SearchForm(lang: String, see_more_text: String, initial_query: String) ->
                         show_popover.set(true);
                         is_loading.set(true);
 
-                        #[cfg(target_arch = "wasm32")]
+                        #[cfg(browser)]
                         {
                             let lang_param = lang_for_input.clone();
                             let encoded = encode_uri_component(&val);
@@ -151,7 +151,7 @@ pub fn SearchForm(lang: String, see_more_text: String, initial_query: String) ->
                                 is_loading.set(false);
                             });
                         }
-                        #[cfg(not(target_arch = "wasm32"))]
+                        #[cfg(server)]
                         let _ = &lang_for_input;
                     },
                 }
@@ -197,7 +197,7 @@ pub fn SearchForm(lang: String, see_more_text: String, initial_query: String) ->
     }
 }
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(browser)]
 async fn fetch_search_results(url: &str) -> Result<Vec<SearchResult>, String> {
     use wasm_bindgen::JsCast;
     use wasm_bindgen_futures::JsFuture;

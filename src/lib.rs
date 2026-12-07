@@ -2,27 +2,24 @@ pub mod islands;
 pub mod routes;
 pub mod types;
 
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(server)]
 pub mod app;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(server)]
 pub mod components;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(server)]
 pub mod data;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(server)]
 pub mod i18n;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(server)]
 pub mod markdown;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(server)]
 pub mod search;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(server)]
 pub mod state;
 
-pub mod generated {
-    include!(concat!(env!("OUT_DIR"), "/islands_manifest.rs"));
-    include!(concat!(env!("OUT_DIR"), "/island_registry.rs"));
-}
+frosh::include_islands!();
 
-#[cfg(all(test, not(target_arch = "wasm32")))]
+#[cfg(all(test, server))]
 mod tests {
     use frosh::poem::http::{StatusCode, header};
 

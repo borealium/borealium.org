@@ -27,7 +27,7 @@ pub fn TtsTest(voices: Vec<TtsVoice>) -> Element {
     let mut text = use_signal(|| initial_text.clone());
     let mut is_loading = use_signal(|| false);
     let mut error = use_signal(|| Option::<String>::None);
-    #[cfg(target_arch = "wasm32")]
+    #[cfg(browser)]
     let mut last_blob_url = use_signal(|| Option::<String>::None);
 
     let voices_for_select = voices.clone();
@@ -89,7 +89,7 @@ pub fn TtsTest(voices: Vec<TtsVoice>) -> Element {
                     is_loading.set(true);
                     error.set(None);
 
-                    #[cfg(target_arch = "wasm32")]
+                    #[cfg(browser)]
                     wasm_bindgen_futures::spawn_local(async move {
                         match synthesize_speech(&_voice.api_url, &input_text).await {
                             Ok(url) => {
@@ -135,7 +135,7 @@ pub fn TtsTest(voices: Vec<TtsVoice>) -> Element {
     }
 }
 
-#[cfg(target_arch = "wasm32")]
+#[cfg(browser)]
 async fn synthesize_speech(api_url: &str, text: &str) -> Result<String, String> {
     use wasm_bindgen::JsCast;
     use wasm_bindgen_futures::JsFuture;
