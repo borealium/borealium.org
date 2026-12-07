@@ -22,6 +22,14 @@ opt-level = 3
 [profile.release.build-override]
 opt-level = 3
 
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
 [profile.dev.package.ntreesitter]
 opt-level = 2
 
